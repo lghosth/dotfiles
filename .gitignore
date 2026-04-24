@@ -1,0 +1,21 @@
+# Vim state
+.config/vim/.netrwhist
+.config/vim/.codex/
+
+# Neovim local/state files
+.config/nvim/.codex/
+.config/nvim/plugin/packer_compiled.lua
+.config/nvim/.lazy.lua
+
+# tmux runtime, plugins, and backups
+.config/tmux/plugins/
+.config/tmux/backups/
+.config/tmux/resurrect/
+.config/tmux/tmux-*
+.config/tmux/.codex/
+
+# OS/editor noise
+.DS_Store
+*.swp
+*.swo
+*~

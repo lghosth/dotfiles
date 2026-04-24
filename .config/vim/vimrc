@@ -1,0 +1,106 @@
+" ====================================================================
+" 基础显示设置 (配合 Maple Mono NF CN 优化)
+" ====================================================================
+set encoding=utf-8
+scriptencoding utf-8
+
+" 开启语法高亮
+syntax on
+" 显示行号和相对行号 (方便跳转)
+set number
+" set relativenumber
+" 高亮当前行
+set cursorline
+" 始终显示状态栏
+set laststatus=2
+" 开启 24 位真彩色支持
+" 修复 tmux 下 true color 转义序列
+if &term =~# '256color' || &term =~# 'tmux'
+    let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
+    let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
+endif
+if has("termguicolors")
+    set termguicolors
+endif
+" 减少按键等待延迟 (让 Esc/组合键响应更快)
+set ttimeoutlen=50
+
+" ====================================================================
+" 缩进与排版 (符合 Python/C++ 开发习惯)
+" ====================================================================
+set expandtab       " 将制表符转换为空格
+set tabstop=4       " Tab 占 4 个空格
+set shiftwidth=4    " 自动缩进占 4 个空格
+set softtabstop=4
+set autoindent      " 自动缩进
+
+" ====================================================================
+" 状态栏美化 (纯原生，支持 Nerd Font 图标)
+" ====================================================================
+" 这里使用了 Maple Mono 中的图标，如果显示为方块，请确保终端已设为该字体
+set statusline=
+set statusline+=%#DiffAdd#\ \ Vim\             " 图标: Vim Logo
+set statusline+=%#Visual#\ %f\                 " 当前文件名
+set statusline+=%#DiffDelete#\ %m\             " 只有文件修改时才显示的图标 [+]
+set statusline+=%#CursorColumn#
+set statusline+=%=                             " 左右分割点
+set statusline+=%#Visual#\ %y\                 " 文件类型 (例如 [python])
+" set statusline+=%#DiffAdd#\ \ %{FugitiveStatusline()}\  " Git 图标 (如果有 git 插件则生效)
+set statusline+=%#CursorLine#\ \ %l/%L\        " 行号图标: 当前行/总行数
+set statusline+=\ \ %c\                        " 列号图标
+
+" 调整补全菜单
+set pumheight=10
+hi Pmenu      guibg=#282c34 guifg=#abb2bf ctermbg=235 ctermfg=145
+hi PmenuSel   guibg=#61afef guifg=#282c34 ctermbg=39  ctermfg=235
+
+" ====================================================================
+" 实用功能
+" ====================================================================
+set showcmd         " 输入的命令显示在屏幕最后一行
+set ignorecase      " 搜索时忽略大小写
+set smartcase       " 如果搜索词包含大写，则不忽略大小写
+set incsearch       " 输入搜索内容时实时跳转
+set nobackup        " 不产生备份文件
+set nowritebackup
+set noswapfile      " 不产生 swap 文件 (轻量编辑无需恢复)
+set hidden          " 允许切换 buffer 时不保存 (多文件编辑更流畅)
+set wildmenu        " 命令行补全增强 (Tab 时显示候选列表)
+set wildmode=longest:full,full
+set scrolloff=5     " 光标上下保留 5 行可视距离
+set sidescrolloff=8 " 光标左右保留 8 列
+set backspace=indent,eol,start  " 退格键跨行删除
+set hlsearch        " 高亮搜索结果
+set mouse=a         " 所有模式下启用鼠标
+set autoread        " 文件被外部修改时自动重载
+set clipboard=unnamedplus  " 系统剪贴板集成 (y/p 直接与系统共享)
+" ====================================================================
+" 快捷键映射 (Key Mappings)
+" ====================================================================
+
+" 在插入模式 (Insert Mode) 下回退到普通模式
+" 使用 jk 代替 Esc，手感更好且速度更快
+inoremap jk <Esc>
+
+" 取消搜索高亮
+nnoremap <Esc> :nohlsearch<CR>
+
+" 快速保存
+nnoremap <C-s> :w<CR>
+inoremap <C-s> <Esc>:w<CR>a
+
+" 分屏导航 (Ctrl+方向)
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+
+
+" ====================================================================
+" 极简配色方案 (使用终端自带颜色，保持整洁)
+" ====================================================================
+" 如果你没有下载专门的 .vim 配色文件，默认的 ron 或 industry 比较耐看
+colorscheme tokyonight
+
+
