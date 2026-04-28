@@ -131,6 +131,7 @@ printf '{"hook_event_name":"Stop"}\n' | /home/lh/.config/tmux/scripts/ai-cli-sta
 
 - `SessionStart` → 空闲/启动标签：`[cli:dir]`
 - `SessionEnd` → 恢复 tmux 自动命名
+- `TeammateIdle` → 回到 `[cli:dir]`
 
 ### 忙碌状态
 
@@ -140,8 +141,6 @@ printf '{"hook_event_name":"Stop"}\n' | /home/lh/.config/tmux/scripts/ai-cli-sta
 - `PostToolUse`
 - Claude Code 的 `SubagentStart`
 - Claude Code 的 `TaskCreated`
-- Claude Code 的 `SubagentStop`
-- Claude Code 的 `TaskCompleted`
 - Claude Code 的 `ElicitationResult`
 - 指定工具的 `PreToolUse`
 
@@ -164,6 +163,8 @@ printf '{"hook_event_name":"Stop"}\n' | /home/lh/.config/tmux/scripts/ai-cli-sta
 ### 空闲/结束状态
 
 - `Stop` → 回到 `[cli:dir]`
+- Claude Code 的 `SubagentStop` → 回到 `[claude:dir]`
+- Claude Code 的 `TaskCompleted` → 回到 `[claude:dir]`
 - `StopFailure` → 恢复 tmux 自动命名
 
 ## 各 CLI hook 配置
@@ -236,6 +237,7 @@ Claude Code 使用 `~/.claude/settings.json` 的 `hooks` 配置。
 - `SubagentStop`
 - `TaskCreated`
 - `TaskCompleted`
+- `TeammateIdle`
 
 注意：
 

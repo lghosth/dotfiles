@@ -78,6 +78,7 @@ tool_name="$(jq -r '.tool_name // .toolName // empty' <<<"$input")"
 case "$event" in
   SessionStart)  idle_window; exit 0 ;;
   SessionEnd)    restore_window; exit 0 ;;
+  TeammateIdle)  idle_window; exit 0 ;;
 esac
 
 # CLI 特定事件
@@ -91,12 +92,14 @@ case "$cli:$event" in
     rename_window "busy" ;;
   *:PostToolUse)
     rename_window "busy" ;;
-  claude:SubagentStop|claude:TaskCompleted|claude:ElicitationResult)
+  claude:ElicitationResult)
     rename_window "busy" ;;
 
   # ----- 等待用户/本轮结束 → 恢复自动命名 -----
   *:PermissionRequest|*:Elicitation|*:PermissionDenied)
     rename_window "attention" ;;
+  claude:SubagentStop|claude:TaskCompleted)
+    idle_window ;;
   *:Stop)
     idle_window ;;
 
